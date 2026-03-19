@@ -5,40 +5,30 @@ export default function SubjectCard({ subject, grade, teacher }) {
 
     const isPass = grade >= 50;
 
+    const cardStyle = {
+        borderLeft: `8px solid ${isPass ? "green" : "red"}`,
+        padding: "15px",
+        marginBottom: "15px",
+        borderRadius: "8px",
+        boxShadow: "0 2px 5px rgba(0,0,0,0.1)"
+    };
+
     return (
-        <div
-            style={{
-                borderLeft: `6px solid ${isPass ? "green" : "red"}`,
-                padding: "10px",
-                marginBottom: "10px",
-                border: "1px solid #ccc",
-                borderRadius: "8px",
-            }}
-        >
+        <div style={cardStyle}>
             <h3>{subject}</h3>
-            <p>Grade: {grade}/100</p>
+            <p>
+                Grade: {grade}/100{" "}
+                {isPass ? (
+                    <span style={{ color: "green", fontWeight: "bold" }}>Pass</span>
+                ) : (
+                    <span style={{ color: "red", fontWeight: "bold" }}>Fail</span>
+                )}
+            </p>
 
-            {/* Pass / Fail Badge */}
-            <span
-                style={{
-                    color: "white",
-                    backgroundColor: isPass ? "green" : "red",
-                    padding: "4px 8px",
-                    borderRadius: "5px",
-                    fontSize: "12px",
-                }}
-            >
-                {isPass ? "Pass" : "Fail"}
-            </span>
-
-            <br /><br />
-
-            {/* Expand Button */}
             <button onClick={() => setExpanded(!expanded)}>
-                {expanded ? "Hide Details" : "Show Details"}
+                {expanded ? "Hide Teacher" : "Show Teacher"}
             </button>
 
-            {/* Teacher Info */}
             {expanded && <p>Teacher: {teacher}</p>}
         </div>
     );

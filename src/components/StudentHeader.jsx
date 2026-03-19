@@ -1,18 +1,29 @@
 export default function StudentHeader({ name, studentId, overallAverage }) {
+    const getStatus = () => {
+        if (overallAverage >= 75) return "Honour Roll";
+        if (overallAverage < 50) return "Needs Improvement";
+        return null;
+    };
+
+    const status = getStatus();
+
     return (
-        <div style={{ marginBottom: "20px" }}>
+        <div style={{ marginBottom: "30px" }}>
             <h1>{name}</h1>
-            <p>ID: {studentId}</p>
+            <h3>ID: {studentId}</h3>
 
-            <h3>Average: {overallAverage}/100</h3>
+            <p>Average: {overallAverage.toFixed(2)}/100</p>
 
-            {/* Conditional Status */}
-            {overallAverage >= 75 && (
-                <p style={{ color: "gold" }}>Honour Roll</p>
+            {status === "Honour Roll" && (
+                <p style={{ color: "gold", fontWeight: "bold" }}>
+                    Honour Roll
+                </p>
             )}
 
-            {overallAverage < 50 && (
-                <p style={{ color: "red" }}>Needs Improvement</p>
+            {status === "Needs Improvement" && (
+                <p style={{ color: "red", fontWeight: "bold" }}>
+                    Needs Improvement
+                </p>
             )}
         </div>
     );
